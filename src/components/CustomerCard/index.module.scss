@@ -1,0 +1,147 @@
+@use '@/styles/variables.scss' as *;
+
+.card {
+  background-color: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.9;
+    transform: scale(0.98);
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: $radius-round;
+  background-color: $color-bg-hover;
+}
+
+.info {
+  flex: 1;
+  margin-left: $spacing-md;
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-xs;
+}
+
+.name {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-right: $spacing-sm;
+}
+
+.badges {
+  display: flex;
+  gap: $spacing-xs;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.meta {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+}
+
+.queueNo {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-primary;
+}
+
+.statusWrap {
+  margin-left: $spacing-md;
+}
+
+.divider {
+  height: 1rpx;
+  background-color: $color-divider;
+  margin: $spacing-md 0;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}
+
+.value {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  font-weight: $font-weight-medium;
+  @include text-ellipsis;
+  max-width: 360rpx;
+  text-align: right;
+}
+
+.noteBox {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: rgba(45, 127, 249, 0.05);
+  border-radius: $radius-md;
+  border-left: 4rpx solid $color-primary;
+}
+
+.noteLabel {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-primary;
+  display: block;
+  margin-bottom: $spacing-xs;
+}
+
+.noteContent {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+}
+
+.warningBox {
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background-color: rgba(245, 63, 63, 0.05);
+  border-radius: $radius-md;
+  border-left: 4rpx solid $color-error;
+  display: flex;
+  align-items: flex-start;
+}
+
+.warningIcon {
+  font-size: $font-size-md;
+  margin-right: $spacing-sm;
+}
+
+.warningText {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-error;
+  line-height: $line-height-normal;
+}
