@@ -334,3 +334,200 @@
   color: $color-text-primary;
   font-weight: $font-weight-medium;
 }
+
+.referralList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.referralItem {
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  border: 2rpx solid $color-divider;
+}
+
+.referralHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.referralDoctor {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+}
+
+.referralDoctorName {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.referralDoctorTitle {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.referralStatus {
+  padding: 4rpx $spacing-sm;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.referralReason {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  line-height: $line-height-normal;
+  margin-bottom: $spacing-sm;
+}
+
+.referralFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: $spacing-sm;
+  border-top: 1rpx solid $color-divider;
+}
+
+.referralTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+}
+
+.referralConsultant {
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+}
+
+.noteCount {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-right: $spacing-sm;
+}
+
+.addNoteBtn {
+  @include button-reset;
+  height: 48rpx;
+  padding: 0 $spacing-md;
+  border-radius: $radius-button;
+  font-size: $font-size-xs;
+  color: $color-primary;
+  background-color: rgba(45, 127, 249, 0.1);
+  transition: all $transition-base;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.noteInputBox {
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-bottom: $spacing-md;
+  border: 2rpx solid $color-primary;
+}
+
+.noteTextarea {
+  width: 100%;
+  min-height: 120rpx;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+.noteInputActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+}
+
+.noteBtn {
+  @include button-reset;
+  height: 56rpx;
+  padding: 0 $spacing-lg;
+  border-radius: $radius-button;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
+
+  &.cancel {
+    background-color: $color-bg-hover;
+    color: $color-text-secondary;
+  }
+
+  &.confirm {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: $color-text-white;
+  }
+
+  &:active {
+    transform: scale(0.96);
+    opacity: 0.9;
+  }
+}
+
+.noteList {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.noteItem {
+  background-color: $color-bg-page;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  border: 2rpx solid $color-divider;
+}
+
+.noteHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xs;
+  flex-wrap: wrap;
+}
+
+.noteSourceTag {
+  padding: 4rpx $spacing-sm;
+  border-radius: $radius-sm;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-medium;
+}
+
+.noteSourceName {
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  font-weight: $font-weight-medium;
+}
+
+.noteTime {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-left: auto;
+}
+
+.noteContent {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  line-height: $line-height-normal;
+}
+
+.emptyNotes {
+  padding: $spacing-xl 0;
+  text-align: center;
+}
+
+.emptyNotesText {
+  font-size: $font-size-sm;
+  color: $color-text-tertiary;
+}

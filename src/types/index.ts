@@ -2,6 +2,30 @@ export type CustomerStatus = 'pending' | 'reception' | 'completed';
 export type ConsultantStatus = 'available' | 'away' | 'accompany' | 'checkout';
 export type MessageType = 'call' | 'system' | 'referral';
 export type CheckoutResult = 'deal' | 'follow' | 'lost';
+export type NoteSource = 'receptionist' | 'consultant' | 'doctor';
+export type ReferralStatus = 'pending' | 'ongoing' | 'done';
+
+export interface ReferralRecord {
+  id: string;
+  customerId: string;
+  doctorId: string;
+  doctorName: string;
+  doctorTitle: string;
+  reason: string;
+  status: ReferralStatus;
+  createTime: string;
+  consultantId: string;
+  consultantName: string;
+}
+
+export interface NoteRecord {
+  id: string;
+  customerId: string;
+  source: NoteSource;
+  sourceName: string;
+  content: string;
+  createTime: string;
+}
 
 export interface Customer {
   id: string;
@@ -29,6 +53,8 @@ export interface Customer {
   nextStep?: string;
   checkoutResult?: CheckoutResult;
   checkoutNote?: string;
+  referralRecords: ReferralRecord[];
+  notes: NoteRecord[];
 }
 
 export interface QueueItem {

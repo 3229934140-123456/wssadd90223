@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { View, Text, ScrollView } from '@tarojs/components';
+import { View, Text, ScrollView, Button } from '@tarojs/components';
 import Taro, { useDidShow } from '@tarojs/taro';
 import classnames from 'classnames';
 import { mockQueue, mockCurrentCalled, mockWaitingCount, mockQueueWarning } from '@/data/queue';
@@ -17,7 +17,7 @@ const QueuePage: React.FC = () => {
   const [queue, setQueue] = useState<QueueItem[]>(mockQueue);
   const [showStateModal, setShowStateModal] = useState(false);
   const [currentTime, setCurrentTime] = useState(dayjs().format('HH:mm'));
-  const { vibration } = useAppStore();
+  const { vibration, simulateNewCall } = useAppStore();
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -106,6 +106,9 @@ const QueuePage: React.FC = () => {
             </View>
           </View>
         </View>
+        <Button className={styles.testCallBtn} onClick={simulateNewCall}>
+          模拟新叫号（测试）
+        </Button>
       </View>
 
       {mockQueueWarning.show && (

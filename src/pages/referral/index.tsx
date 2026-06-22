@@ -32,16 +32,21 @@ const ReferralPage: React.FC = () => {
     }
 
     vibration([100, 50, 100]);
+
+    const { addReferral } = useAppStore.getState();
+    addReferral(customerId, selectedDoctor, referralReason);
+
     setConsultantStatus('accompany');
 
-    Taro.showModal({
-      title: '提交成功',
-      content: '转诊请求已发送给医生，请陪同顾客前往面诊',
-      showCancel: false,
-      success: () => {
-        Taro.navigateBack();
-      }
+    Taro.showToast({
+      title: '转诊已提交',
+      icon: 'success',
+      duration: 1500
     });
+
+    setTimeout(() => {
+      Taro.navigateBack();
+    }, 1000);
 
     const doctor = mockDoctors.find((d) => d.id === selectedDoctor);
     console.log('[ReferralPage] 提交转诊:', {

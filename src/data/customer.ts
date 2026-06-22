@@ -1,4 +1,82 @@
-import type { Customer } from '@/types';
+import type { Customer, ReferralRecord, NoteRecord } from '@/types';
+
+export const mockReferralRecords: ReferralRecord[] = [
+  {
+    id: 'ref001',
+    customerId: 'c002',
+    doctorId: 'doc001',
+    doctorName: '王医生',
+    doctorTitle: '主任医师',
+    reason: '客户想了解更多手术细节，需要医生面诊确认方案',
+    status: 'ongoing',
+    createTime: '2024-06-22 10:30:00',
+    consultantId: 'con001',
+    consultantName: '李咨询师'
+  },
+  {
+    id: 'ref002',
+    customerId: 'c004',
+    doctorId: 'doc002',
+    doctorName: '李医生',
+    doctorTitle: '副主任医师',
+    reason: '热玛吉治疗前医生评估皮肤状态',
+    status: 'done',
+    createTime: '2024-06-22 09:10:00',
+    consultantId: 'con001',
+    consultantName: '李咨询师'
+  }
+];
+
+export const mockNotes: NoteRecord[] = [
+  {
+    id: 'n001',
+    customerId: 'c001',
+    source: 'receptionist',
+    sourceName: '前台小王',
+    content: '客户对疼痛比较敏感，建议沟通时强调麻醉方案',
+    createTime: '2024-06-22 09:45:00'
+  },
+  {
+    id: 'n002',
+    customerId: 'c002',
+    source: 'receptionist',
+    sourceName: '前台小李',
+    content: '之前做过鼻子，这次想填充苹果肌，老客户介绍来的',
+    createTime: '2024-06-22 10:00:00'
+  },
+  {
+    id: 'n003',
+    customerId: 'c002',
+    source: 'consultant',
+    sourceName: '李咨询师',
+    content: '客户对价格比较在意，倾向于选择性价比高的方案',
+    createTime: '2024-06-22 10:25:00'
+  },
+  {
+    id: 'n004',
+    customerId: 'c004',
+    source: 'doctor',
+    sourceName: '李医生',
+    content: '皮肤状态良好，建议热玛吉四代900发',
+    createTime: '2024-06-22 09:15:00'
+  },
+  {
+    id: 'n005',
+    customerId: 'c004',
+    source: 'receptionist',
+    sourceName: '前台小王',
+    content: '皮肤比较敏感，注意能量调节',
+    createTime: '2024-06-22 08:50:00'
+  },
+  {
+    id: 'n006',
+    customerId: 'c007',
+    source: 'receptionist',
+    sourceName: '前台小李',
+    content: '客户有糖尿病和心脏病史，需要医生评估手术风险',
+    createTime: '2024-06-22 14:30:00'
+  }
+];
 
 export const mockCustomers: Customer[] = [
   {
@@ -19,7 +97,9 @@ export const mockCustomers: Customer[] = [
     appointmentTime: '2024-06-22 10:00',
     arrivalTime: '2024-06-22 09:45',
     receptionistNote: '客户对疼痛比较敏感，建议沟通时强调麻醉方案',
-    contraindications: ['青霉素过敏', '高血压']
+    contraindications: ['青霉素过敏', '高血压'],
+    referralRecords: [],
+    notes: mockNotes.filter((n) => n.customerId === 'c001')
   },
   {
     id: 'c002',
@@ -42,7 +122,9 @@ export const mockCustomers: Customer[] = [
     receptionistNote: '之前做过鼻子，这次想填充苹果肌',
     preliminaryPlan: '建议使用乔雅登雅致2ml，填充苹果肌和法令纹',
     budgetRange: '1-2万',
-    nextStep: '等待医生面诊确认方案'
+    nextStep: '等待医生面诊确认方案',
+    referralRecords: mockReferralRecords.filter((r) => r.customerId === 'c002'),
+    notes: mockNotes.filter((n) => n.customerId === 'c002')
   },
   {
     id: 'c003',
@@ -60,7 +142,9 @@ export const mockCustomers: Customer[] = [
     consultantId: 'con001',
     consultantName: '李咨询师',
     appointmentTime: '2024-06-22 11:00',
-    arrivalTime: '2024-06-22 10:50'
+    arrivalTime: '2024-06-22 10:50',
+    referralRecords: [],
+    notes: []
   },
   {
     id: 'c004',
@@ -86,7 +170,9 @@ export const mockCustomers: Customer[] = [
     budgetRange: '2-3万',
     nextStep: '已完成治疗，安排术后护理指导',
     checkoutResult: 'deal',
-    checkoutNote: '客户对方案满意，已缴费完成'
+    checkoutNote: '客户对方案满意，已缴费完成',
+    referralRecords: mockReferralRecords.filter((r) => r.customerId === 'c004'),
+    notes: mockNotes.filter((n) => n.customerId === 'c004')
   },
   {
     id: 'c005',
@@ -104,7 +190,9 @@ export const mockCustomers: Customer[] = [
     consultantId: 'con001',
     consultantName: '李咨询师',
     appointmentTime: '2024-06-22 14:00',
-    receptionistNote: '客户比较在意价格，多介绍优惠活动'
+    receptionistNote: '客户比较在意价格，多介绍优惠活动',
+    referralRecords: [],
+    notes: []
   },
   {
     id: 'c006',
@@ -126,7 +214,9 @@ export const mockCustomers: Customer[] = [
     receptionStartTime: '2024-06-22 08:35',
     receptionEndTime: '2024-06-22 09:15',
     checkoutResult: 'follow',
-    checkoutNote: '客户需要和家人商量，3天后回访'
+    checkoutNote: '客户需要和家人商量，3天后回访',
+    referralRecords: [],
+    notes: []
   },
   {
     id: 'c007',
@@ -144,7 +234,9 @@ export const mockCustomers: Customer[] = [
     consultantId: 'con001',
     consultantName: '李咨询师',
     appointmentTime: '2024-06-22 15:00',
-    contraindications: ['糖尿病', '心脏病']
+    contraindications: ['糖尿病', '心脏病'],
+    referralRecords: [],
+    notes: mockNotes.filter((n) => n.customerId === 'c007')
   },
   {
     id: 'c008',
@@ -166,7 +258,9 @@ export const mockCustomers: Customer[] = [
     receptionStartTime: '2024-06-22 10:10',
     receptionEndTime: '2024-06-22 10:35',
     checkoutResult: 'lost',
-    checkoutNote: '客户临时有事，改约下周三'
+    checkoutNote: '客户临时有事，改约下周三',
+    referralRecords: [],
+    notes: []
   },
   {
     id: 'c009',
@@ -183,7 +277,9 @@ export const mockCustomers: Customer[] = [
     status: 'pending',
     consultantId: 'con001',
     consultantName: '李咨询师',
-    appointmentTime: '2024-06-22 16:00'
+    appointmentTime: '2024-06-22 16:00',
+    referralRecords: [],
+    notes: []
   },
   {
     id: 'c010',
@@ -200,6 +296,8 @@ export const mockCustomers: Customer[] = [
     status: 'pending',
     consultantId: 'con001',
     consultantName: '李咨询师',
-    appointmentTime: '2024-06-22 16:30'
+    appointmentTime: '2024-06-22 16:30',
+    referralRecords: [],
+    notes: []
   }
 ];

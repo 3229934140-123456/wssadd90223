@@ -1,0 +1,108 @@
+@use '@/styles/variables.scss' as *;
+
+.alertWrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  padding: $spacing-md $page-padding;
+  pointer-events: none;
+}
+
+.alertBox {
+  @include flex-center;
+  position: relative;
+  background: linear-gradient(135deg, $color-primary 0%, $color-secondary 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  box-shadow: 0 8rpx 32rpx rgba(45, 127, 249, 0.4);
+  pointer-events: auto;
+  animation: slideDown 0.3s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50rpx;
+    right: -30rpx;
+    width: 150rpx;
+    height: 150rpx;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+.alertIcon {
+  font-size: 48rpx;
+  margin-right: $spacing-md;
+  animation: pulse 1s ease infinite;
+  flex-shrink: 0;
+}
+
+.alertContent {
+  flex: 1;
+  min-width: 0;
+}
+
+.alertTitle {
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: #fff;
+  margin-bottom: 4rpx;
+}
+
+.alertText {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.9);
+  @include text-ellipsis;
+}
+
+.alertBtn {
+  @include button-reset;
+  flex-shrink: 0;
+  height: 56rpx;
+  padding: 0 $spacing-lg;
+  background: #fff;
+  color: $color-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  border-radius: $radius-button;
+  margin-left: $spacing-md;
+
+  &::after {
+    border: none;
+  }
+}
+
+.closeBtn {
+  position: absolute;
+  top: $spacing-sm;
+  right: $spacing-sm;
+  width: 40rpx;
+  height: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 20rpx;
+}

@@ -1,22 +1,38 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Image, ScrollView, Button, Textarea, Input } from '@tarojs/components';
 import Taro, { useRouter, useDidShow } from '@tarojs/taro';
+import classnames from 'classnames';
 import { useAppStore } from '@/store/useAppStore';
 import StatusBadge from '@/components/StatusBadge';
 import { formatTime, calculateDuration } from '@/utils';
+import type { NoteSource, ReferralStatus } from '@/types';
 import dayjs from 'dayjs';
 import styles from './index.module.scss';
+
+const sourceMap: Record<NoteSource, { label: string; color: string; icon: string }> = {
+  receptionist: { label: '前台', color: '#7b61ff', icon: '🏢' },
+  consultant: { label: '咨询师', color: '#2d7ff9', icon: '👩‍💼' },
+  doctor: { label: '医生', color: '#00b42a', icon: '👨‍⚕️' }
+};
+
+const referralStatusMap: Record<ReferralStatus, { label: string; color: string }> = {
+  pending: { label: '待面诊', color: '#ff7d00' },
+  ongoing: { label: '面诊中', color: '#2d7ff9' },
+  done: { label: '已完成', color: '#00b42a' }
+};
 
 const CustomerDetailPage: React.FC = () => {
   const router = useRouter();
   const customerId = router.params.id as string;
-  const { customers, updateCustomer, vibration } = useAppStore();
+  const { customers, updateCustomer, vibration, addNote, currentConsultant } = useAppStore();
 
   const [customer, setCustomer] = useState(customers.find((c) => c.id === customerId));
   const [isEditing, setIsEditing] = useState(false);
   const [preliminaryPlan, setPreliminaryPlan] = useState('');
   const [budgetRange, setBudgetRange] = useState('');
   const [nextStep, setNextStep] = useState('');
+  const [showNoteInput, setShowNoteInput] = useState(false);
+  const [noteContent, setNoteContent] = useState('');
 
   useEffect(() => {
     const found = customers.find((c) => c.id === customerId);
@@ -84,6 +100,35 @@ const CustomerDetailPage: React.FC = () => {
       duration: 1500
     });
   };
+
+  const handleAddNote = () => {
+    if (!noteContent.trim()) {
+      Taro.showToast({
+        title: '请输入备注内容',
+        icon: 'none',
+        duration: 1500
+      });
+      return;
+    }
+
+    vibration(100);
+    addNote(customerId, 'consultant', currentConsultant.name, noteContent.trim());
+    setNoteContent('');
+    setShowNoteInput(false);
+    Taro.showToast({
+      title: '备注已添加',
+      icon: 'success',
+      duration: 1500
+    });
+  };
+
+  const sortedNotes = [...(customer.notes || [])].sort(
+    (a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime()
+  );
+
+  const sortedReferrals = [...(customer.referralRecords || [])].sort(
+    (a, b) => new Date(b.createTime).getTime() - new Date(a.createTime).getTime()
+  );
 
   return (
     <ScrollView className={styles.page} scrollY>
@@ -163,18 +208,6 @@ const CustomerDetailPage: React.FC = () => {
         )}
       </View>
 
-      {customer.receptionistNote && (
-        <View className={styles.section}>
-          <View className={styles.sectionHeader}>
-            <Text className={styles.sectionIcon}>📝</Text>
-            <Text className={styles.sectionTitle}>前台备注</Text>
-          </View>
-          <View className={styles.noteBox}>
-            <Text className={styles.noteText}>{customer.receptionistNote}</Text>
-          </View>
-        </View>
-      )}
-
       {customer.contraindications && customer.contraindications.length > 0 && (
         <View className={styles.section}>
           <View className={styles.sectionHeader}>
@@ -193,6 +226,46 @@ const CustomerDetailPage: React.FC = () => {
                 </Text>
               ))}
             </View>
+          </View>
+        </View>
+      )}
+
+      {sortedReferrals.length > 0 && (
+        <View className={styles.section}>
+          <View className={styles.sectionHeader}>
+            <Text className={styles.sectionIcon}>👨‍⚕️</Text>
+            <Text className={styles.sectionTitle}>转诊记录</Text>
+          </View>
+          <View className={styles.referralList}>
+            {sortedReferrals.map((referral) => (
+              <View key={referral.id} className={styles.referralItem}>
+                <View className={styles.referralHeader}>
+                  <View className={styles.referralDoctor}>
+                    <Text className={styles.referralDoctorName}>{referral.doctorName}</Text>
+                    <Text className={styles.referralDoctorTitle}>{referral.doctorTitle}</Text>
+                  </View>
+                  <View
+                    className={styles.referralStatus}
+                    style={{ backgroundColor: `${referralStatusMap[referral.status].color}15` }}
+                  >
+                    <Text style={{ color: referralStatusMap[referral.status].color }}>
+                      {referralStatusMap[referral.status].label}
+                    </Text>
+                  </View>
+                </View>
+                {referral.reason && (
+                  <Text className={styles.referralReason}>转诊原因：{referral.reason}</Text>
+                )}
+                <View className={styles.referralFooter}>
+                  <Text className={styles.referralTime}>
+                    提交时间：{formatTime(referral.createTime)}
+                  </Text>
+                  <Text className={styles.referralConsultant}>
+                    {referral.consultantName}
+                  </Text>
+                </View>
+              </View>
+            ))}
           </View>
         </View>
       )}
@@ -259,6 +332,80 @@ const CustomerDetailPage: React.FC = () => {
               <Text className={styles.infoLabel}>下一步动作</Text>
               <Text className={styles.infoValue}>{nextStep || '暂无记录'}</Text>
             </View>
+          </View>
+        )}
+      </View>
+
+      <View className={styles.section}>
+        <View className={styles.sectionHeader}>
+          <Text className={styles.sectionIcon}>📝</Text>
+          <Text className={styles.sectionTitle}>协同备注</Text>
+          <Text className={styles.noteCount}>{sortedNotes.length}条</Text>
+          <Button
+            className={styles.addNoteBtn}
+            onClick={() => {
+              vibration(50);
+              setShowNoteInput(!showNoteInput);
+            }}
+          >
+            新增
+          </Button>
+        </View>
+
+        {showNoteInput && (
+          <View className={styles.noteInputBox}>
+            <Textarea
+              className={styles.noteTextarea}
+              placeholder='请输入备注内容...'
+              value={noteContent}
+              onInput={(e) => setNoteContent(e.detail.value)}
+              maxlength={500}
+              autoHeight
+            />
+            <View className={styles.noteInputActions}>
+              <Button
+                className={classnames(styles.noteBtn, styles.cancel)}
+                onClick={() => {
+                  setShowNoteInput(false);
+                  setNoteContent('');
+                }}
+              >
+                取消
+              </Button>
+              <Button
+                className={classnames(styles.noteBtn, styles.confirm)}
+                onClick={handleAddNote}
+              >
+                保存
+              </Button>
+            </View>
+          </View>
+        )}
+
+        {sortedNotes.length > 0 ? (
+          <View className={styles.noteList}>
+            {sortedNotes.map((note) => {
+              const sourceInfo = sourceMap[note.source];
+              return (
+                <View key={note.id} className={styles.noteItem}>
+                  <View className={styles.noteHeader}>
+                    <View
+                      className={styles.noteSourceTag}
+                      style={{ backgroundColor: `${sourceInfo.color}15` }}
+                    >
+                      <Text style={{ color: sourceInfo.color }}>{sourceInfo.label}</Text>
+                    </View>
+                    <Text className={styles.noteSourceName}>{note.sourceName}</Text>
+                    <Text className={styles.noteTime}>{formatTime(note.createTime)}</Text>
+                  </View>
+                  <Text className={styles.noteContent}>{note.content}</Text>
+                </View>
+              );
+            })}
+          </View>
+        ) : (
+          <View className={styles.emptyNotes}>
+            <Text className={styles.emptyNotesText}>暂无备注记录</Text>
           </View>
         )}
       </View>
